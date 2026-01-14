@@ -218,11 +218,16 @@ const OrderPage = () => {
         )}
 
         {/* Step 4: Payment */}
-        {step === 4 && orderId && (
+        {step === 4 && orderId && companyData && (
           <PaymentForm
-            orderId={orderId}
+            companyData={companyData}
             documentType={documentType}
-            onPaymentSuccess={() => setStep(5)}
+            billingType="company"
+            billingCui={cui}
+            billingCompanyData={companyData}
+            billingFormData={{ firstName: '', lastName: '' }}
+            contactData={{ firstName: '', lastName: '', email: '', phone: '' }}
+            onBack={() => setStep(3)}
           />
         )}
 

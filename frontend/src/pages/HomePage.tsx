@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { CheckCircleIcon, ClockIcon, DocumentIcon, EnvelopeIcon, EyeIcon, MapPinIcon, SignalIcon, ArrowPathIcon, ShieldCheckIcon, ArrowDownTrayIcon, ChevronDownIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { CheckCircleIcon, ClockIcon, DocumentIcon, EnvelopeIcon, EyeIcon, SignalIcon, ArrowPathIcon, ShieldCheckIcon, ArrowDownTrayIcon, ChevronDownIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import axios from 'axios';
 import PaymentForm from '../components/PaymentForm';
@@ -145,7 +145,6 @@ const HomePage = () => {
   const [selectedDocumentType, setSelectedDocumentType] = useState('');
   const [documentPurpose, setDocumentPurpose] = useState(''); // Pentru Certificat Constatat
   const [extractType, setExtractType] = useState(''); // Pentru Beneficiari Reali
-  const [orderId, setOrderId] = useState<number | null>(null);
   const [documentPurposeOpen, setDocumentPurposeOpen] = useState(false);
   const [extractTypeOpen, setExtractTypeOpen] = useState(false);
   const [contactData, setContactData] = useState({
@@ -266,11 +265,6 @@ const HomePage = () => {
     }
   };
 
-  const handleContinueToStep2 = () => {
-    if (companyData) {
-      setStep(2);
-    }
-  };
 
   const handleDocumentSelect = (type: string) => {
     setSelectedDocumentType(type);
@@ -912,15 +906,12 @@ const HomePage = () => {
                   <div className="ml-11">
                     <h3 className="font-semibold text-gray-900 mb-4">3. Date de facturare</h3>
                     <BillingForm
-                      companyData={companyData}
-                      documentType={documentType}
                       onContinue={handleBillingContinue}
                       formData={billingFormData}
                       setFormData={setBillingFormData}
                       billingType={billingType}
                       setBillingType={setBillingType}
                       billingCui={billingCui}
-                      setBillingCui={setBillingCui}
                       billingCompanyData={billingCompanyData}
                       billingCuiLoading={billingCuiLoading}
                       billingCuiError={billingCuiError}
@@ -1253,7 +1244,7 @@ const HomePage = () => {
                           setSelectedDocumentType('');
                           setDocumentPurpose('');
                           setExtractType('');
-                          setOrderId(null);
+                          // Order reset
                           setBillingType('company');
                           setBillingCui('');
                           setBillingCompanyData(null);
@@ -1729,15 +1720,12 @@ const HomePage = () => {
 
 // Billing Form Component
 const BillingForm = ({
-  companyData,
-  documentType,
   onContinue,
   formData,
   setFormData,
   billingType,
   setBillingType,
   billingCui,
-  setBillingCui,
   billingCompanyData,
   billingCuiLoading,
   billingCuiError,
@@ -1745,8 +1733,6 @@ const BillingForm = ({
   onBillingCuiChange,
   onBack,
 }: {
-  companyData: CompanyData | null;
-  documentType: string;
   onContinue: () => void;
   formData: {
     firstName: string;
@@ -1759,7 +1745,6 @@ const BillingForm = ({
   billingType: 'company' | 'other_company' | 'individual';
   setBillingType: React.Dispatch<React.SetStateAction<'company' | 'other_company' | 'individual'>>;
   billingCui: string;
-  setBillingCui: React.Dispatch<React.SetStateAction<string>>;
   billingCompanyData: CompanyData | null;
   billingCuiLoading: boolean;
   billingCuiError: string;
@@ -1767,8 +1752,8 @@ const BillingForm = ({
   onBillingCuiChange: (value: string) => void;
   onBack: () => void;
 }) => {
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [loading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

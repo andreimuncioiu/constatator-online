@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
-import { ArrowLeftIcon, CheckCircleIcon, DocumentIcon } from '@heroicons/react/24/outline';
+import { ArrowLeftIcon, DocumentIcon } from '@heroicons/react/24/outline';
 
 interface CompanyData {
   cui: string;
@@ -42,8 +42,6 @@ const PaymentPage = () => {
   const [loading, setLoading] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
-  const [orderId, setOrderId] = useState<number | null>(null);
   const [email, setEmail] = useState(state?.contactData?.email || '');
 
   // Verificăm dacă avem datele necesare
@@ -152,7 +150,6 @@ const PaymentPage = () => {
       }
 
       const newOrderId = orderResponse.data.orderId;
-      setOrderId(newOrderId);
 
       // Creăm comanda și apoi facem redirect către endpoint-ul care returnează HTML-ul Netopia
       // Acest endpoint va crea plata Netopia și va returna HTML-ul direct către browser
@@ -182,29 +179,6 @@ const PaymentPage = () => {
     });
   };
 
-  if (success) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-        <div className="max-w-2xl w-full bg-white rounded-lg shadow-xl p-8 text-center">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <CheckCircleIcon className="w-8 h-8 text-green-600" />
-          </div>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900">
-            Plată finalizată cu succes!
-          </h2>
-          <p className="text-gray-600 mb-6">
-            Comanda #{orderId} a fost procesată cu succes. Certificatul va fi generat și trimis pe email în câteva minute.
-          </p>
-          <button
-            onClick={() => navigate('/')}
-            className="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-          >
-            Înapoi la pagina principală
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen relative overflow-hidden">
