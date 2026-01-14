@@ -1,0 +1,7 @@
+# Acest director conține cheile Netopia
+# Nu comita cheile în Git!
+# Adaugă în .gitignore:
+# backend/src/keys/*.cer
+# backend/src/keys/*.key
+# backend/src/keys/*.pem
+

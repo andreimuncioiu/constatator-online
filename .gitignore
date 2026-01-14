@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment variables
+.env
+backend/.env
+frontend/.env
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+backend/dist/
+
+# Certificates and keys
+backend/certificates/
+backend/src/keys/*.cer
+backend/src/keys/*.pem
+backend/src/keys/*.key
+*.pdf
+
+# Logs
+*.log
+npm-debug.log*
+/tmp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env.local
+.env.*.local
+env.txt
+
+# Scripts temporare (opțional - poți le ții dacă vrei)
+# restart-with-tunnel.sh
+# start-tunnel.sh
+# start-ngrok.sh
+# setup-ngrok.sh
+
